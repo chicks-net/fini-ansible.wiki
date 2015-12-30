@@ -34,5 +34,7 @@ qualified domain.  Each site will have a key of *short_name* pointing to subkeys
 * `owner` - username (not UID) for who "owns" the site.  This user will have write permission to `/www/short_name/` and all subdirs and read permission to `/var/log/httpd/short_name/`.
 * `group` - (optional) groupname
 * `docroot` - should always be `/www/short_name/docroot`, but it saves refiguring that out, and allows for overrides.
+* `webroot` - should always be `/www/short_name`, but it can be overridden
 * `logdir` - should always be `/var/log/httpd/short_name/`, but it saves refiguring and allows for overrides.
 * `certdir` - should always be `/etc/httpd/certs/short_name/`
+* `configfile` - should always be `/etc/httpd/conf.d/short_name.conf`
