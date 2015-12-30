@@ -24,3 +24,15 @@ For shortname *sample_short* these directories would exist within `/www/sample_s
 
 * `/etc/httpd/conf.d/sample_short.conf` for VirtualHost configuration
 * `/etc/httpd/certs/sample_short/` (optional) for SSL certificate for this site
+* `/etc/fini/hostname.json` metadata for sites on *hostname*
+
+## JSON metadata
+
+Each site on a server should exist in `/etc/fini/hostname.json` where *hostname* is without the fully
+qualified domain.  Each site will have a key of *short_name* pointing to subkeys of:
+
+* `owner` - username (not UID) for who "owns" the site.  This user will have write permission to `/www/short_name/` and all subdirs and read permission to `/var/log/httpd/short_name/`.
+* `group` - (optional) groupname
+* `docroot` - should always be `/www/short_name/docroot`, but it saves refiguring that out, and allows for overrides.
+* `logdir` - should always be `/var/log/httpd/short_name/`, but it saves refiguring and allows for overrides.
+* `certdir` - should always be `/etc/httpd/certs/short_name/`
